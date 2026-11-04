@@ -1016,6 +1016,7 @@ below.
   EF_RISCV_TSO (0x0010)::: This bit is set when the binary requires the RVTSO
   memory consistency model.
 
+[[EF_RISCV_RV64ILP32]]
   EF_RISCV_RV64ILP32 (0x0020)::: This bit is set when the binary requires the
   RV64ILP32* ABIs on RV64* ISAs.
 
