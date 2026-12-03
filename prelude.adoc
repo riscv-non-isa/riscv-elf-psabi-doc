@@ -1,6 +1,6 @@
 :company: RISC-V.org
 :revlifecycle: dev
-:revnumber: 2.0-rc0
+:revnumber: 2.0-rc1
 ifeval::["{revlifecycle}" == "dev"]
 :revdate: {date}
 :revremark: Pre-release
