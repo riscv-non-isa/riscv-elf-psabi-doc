@@ -2599,8 +2599,8 @@ NOTE: Tag_RISCV_x3_reg_usage is treated as 0 if it is not present.
   - Both `R_RISCV_GOT_HI20` and `R_RISCV_PCREL_LO12_I` are marked with
   `R_RISCV_RELAX`.
 
-  - The symbol pointed to by `R_RISCV_PCREL_LO12_I` is at the location to
-  which `R_RISCV_GOT_HI20` refers.
+  - The symbol pointed to by `R_RISCV_PCREL_LO12_I` is at the location of the
+  `R_RISCV_GOT_HI20`.
 
   - If the symbol is absolute, its address is within `0x0` ~ `0x7ff` or
   `0xfffffffffffff800` ~ `0xffffffffffffffff` for RV64 and
@@ -2610,8 +2610,8 @@ NOTE: Tag_RISCV_x3_reg_usage is treated as 0 if it is not present.
 
   - If the symbol is relative, it's bound at link time to be within the
   object. It should not be of the GNU ifunc type. Additionally, the offset
-  between the location to which `R_RISCV_GOT_HI20` refers and the target
-  symbol should be within a range of +-2GiB.
+  between the location of the `R_RISCV_GOT_HI20` and the target symbol should
+  be within a range of +-2GiB.
 
   Relaxation::
   - The `auipc` instruction associated with `R_RISCV_GOT_HI20` can be
