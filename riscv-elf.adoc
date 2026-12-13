@@ -50,9 +50,9 @@ NOTE: The ranges on RV64 are not `0x0` ~ `0x000000007FFFFFFF` and
 immediates; the following code fragments show where the ranges come from:
 [,asm]
 ----
-# Largest postive number:
+# Largest positive number:
 lui a0, 0x7ffff # a0 = 0x7ffff000
-addi a0, 0x7ff # a0 = a0 + 2047 = 0x000000007FFFF7FF
+addi a0, a0, 0x7ff # a0 = a0 + 2047 = 0x000000007FFFF7FF
 
 # Smallest negative number:
 lui a0, 0x80000 # a0 = 0xffffffff80000000
@@ -1623,9 +1623,9 @@ Here is example assembler showing the relocation types:
 label:
     auipc t0, %pcrel_hi(symbol)   # R_RISCV_PCREL_HI20 (symbol)
     lui t1, 1
-    lw t2, t0, %pcrel_lo(label)   # R_RISCV_PCREL_LO12_I (label)
+    lw t2, %pcrel_lo(label)(t0)   # R_RISCV_PCREL_LO12_I (label)
     add t2, t2, t1
-    sw t2, t0, %pcrel_lo(label)   # R_RISCV_PCREL_LO12_S (label)
+    sw t2, %pcrel_lo(label)(t0)   # R_RISCV_PCREL_LO12_S (label)
 ----
 
 ==== Relocation for Alignment
@@ -1881,10 +1881,10 @@ assembler functions. The emitted relocations are in the comments.
 [,asm]
 ----
 label:
-	auipc tX, %tlsdesc_hi(symbol)         // R_RISCV_TLSDESC_HI20 (symbol)
-	lw    tY, tX, %tlsdesc_load_lo(label) // R_RISCV_TLSDESC_LOAD_LO12 (label)
-	addi  a0, tX, %tlsdesc_add_lo(label)  // R_RISCV_TLSDESC_ADD_LO12 (label)
-	jalr  t0, tY, %tlsdesc_call(label)    // R_RISCV_TLSDESC_CALL (label)
+	auipc tX, %tlsdesc_hi(symbol)         # R_RISCV_TLSDESC_HI20 (symbol)
+	lw    tY, %tlsdesc_load_lo(label)(tX) # R_RISCV_TLSDESC_LOAD_LO12 (label)
+	addi  a0, tX, %tlsdesc_add_lo(label)  # R_RISCV_TLSDESC_ADD_LO12 (label)
+	jalr  t0, tY, %tlsdesc_call(label)    # R_RISCV_TLSDESC_CALL (label)
 ----
 
 `tX` and `tY` in the example may be replaced with any combination of two general purpose registers.
