@@ -973,12 +973,12 @@ below.
 +
 [[e-flags-layout]]
 .Layout of e_flags
-[cols="1,2,1,1,1,3,5"]
+[cols="1,2,1,1,1,1,3,5"]
 [width=80%]
 |===
-| Bit 0 | Bits 1 - 2 | Bit 3 | Bit 4 | Bit 5     | Bits 6 - 23 | Bits 24 - 31
+| Bit 0 | Bits 1 - 2 | Bit 3 | Bit 4 | Bit 5     | Bit 6 | Bits 7 - 23 | Bits 24 - 31
 
-| RVC   | Float ABI  | RVE   | TSO   | RV64ILP32 | *Reserved*  | *Non-standard extensions*
+| RVC   | Float ABI  | RVE   | TSO   | RV64ILP32 | RVY   | *Reserved*  | *Non-standard extensions*
 |===
 
 +
@@ -1023,8 +1023,8 @@ below.
 NOTE: RV64ILP32* ABIs are experimental.
 
 [[EF_RISCV_RVY]]
-EF_RISCV_RVY (0x00000040)::: This bit is set when the binary targets the
-<<rvy-spec,RVY>> base ISA using a pure-capability ABI.
+  EF_RISCV_RVY (0x0040)::: This bit is set when the binary targets the
+  <<rvy-spec,RVY>> base ISA using a pure-capability ABI.
 
 NOTE: The pure-capability RVY calling conventions are not yet defined in this specification.
 
@@ -1067,6 +1067,9 @@ raise an error.
 
   RV64ILP32::: Linker should report errors if object files of different value
   for RV64ILP32 field.
+
+  RVY::: Linker should report errors if object files of different value
+  for RVY field.
 
 NOTE: The static linker may ignore the compatibility checks if all fields in the
 `e_flags` are zero and all sections in the input file are non-executable
