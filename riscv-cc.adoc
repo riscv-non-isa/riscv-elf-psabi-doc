@@ -785,23 +785,27 @@ convention for ABI_FLEN=128 (i.e. <<ELFCLASS64,ELFCLASS64>> and
 
 [[abi-rv64ilp32]]
 RV64ILP32:: Integer calling-convention only, hardware
-floating-point calling convention is not used (i.e. <<ELFCLASS32,ELFCLASS32>> and
-<<EF_RISCV_FLOAT_ABI_SINGLE,EF_RISCV_FLOAT_ABI_SINGLE>>).
+floating-point calling convention is not used (i.e. <<ELFCLASS32,ELFCLASS32>>,
+<<EF_RISCV_FLOAT_ABI_SOFT,EF_RISCV_FLOAT_ABI_SOFT>>, and
+<<EF_RISCV_RV64ILP32,EF_RISCV_RV64ILP32>>).
 
 [[abi-rv64ilp32f]]
 RV64ILP32F:: RV64ILP32 with hardware floating-point calling
-convention for ABI_FLEN=32 (i.e. <<ELFCLASS32,ELFCLASS32>> and
-<<EF_RISCV_FLOAT_ABI_SINGLE,EF_RISCV_FLOAT_ABI_SINGLE>>).
+convention for ABI_FLEN=32 (i.e. <<ELFCLASS32,ELFCLASS32>>,
+<<EF_RISCV_FLOAT_ABI_SINGLE,EF_RISCV_FLOAT_ABI_SINGLE>>, and
+<<EF_RISCV_RV64ILP32,EF_RISCV_RV64ILP32>>).
 
 [[abi-rv64ilp32d]]
 RV64ILP32D:: RV64ILP32 with hardware floating-point calling
-convention for ABI_FLEN=64 (i.e. <<ELFCLASS32,ELFCLASS32>> and
-<<EF_RISCV_FLOAT_ABI_DOUBLE,EF_RISCV_FLOAT_ABI_DOUBLE>>).
+convention for ABI_FLEN=64 (i.e. <<ELFCLASS32,ELFCLASS32>>,
+<<EF_RISCV_FLOAT_ABI_DOUBLE,EF_RISCV_FLOAT_ABI_DOUBLE>>, and
+<<EF_RISCV_RV64ILP32,EF_RISCV_RV64ILP32>>).
 
 [[abi-rv64ilp32q]]
 RV64ILP32Q:: RV64ILP32 with hardware floating-point calling
-convention for ABI_FLEN=128 (i.e. <<ELFCLASS32,ELFCLASS32>> and
-<<EF_RISCV_FLOAT_ABI_QUAD,EF_RISCV_FLOAT_ABI_QUAD>>).
+convention for ABI_FLEN=128 (i.e. <<ELFCLASS32,ELFCLASS32>>,
+<<EF_RISCV_FLOAT_ABI_QUAD,EF_RISCV_FLOAT_ABI_QUAD>>, and
+<<EF_RISCV_RV64ILP32,EF_RISCV_RV64ILP32>>).
 
 The LP64* ABIs are only compatible with RV64* ISAs. The ILP32* are compatible
 with RV32* and RV64* ISAs.
