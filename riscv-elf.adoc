@@ -263,7 +263,7 @@ nonzero = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
 
 type-name = identifier-nondigit *identifier-char
 identifier-nondigit = ALPHA / "_"
-identifier-char = identifier-nondigit / "_"
+identifier-char = identifier-nondigit / DIGIT
 ----
 
 == Name Mangling for Vector Function
